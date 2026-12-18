@@ -9,3 +9,7 @@ data/output/*
 !data/input/.gitkeep
 !data/output/.gitkeep
 data/state/
+*.pdf
+Demo_BOAMP_scenario.md
+Cours_Collecte_ingestion_donnees.md
+links_lessons_tp.txt

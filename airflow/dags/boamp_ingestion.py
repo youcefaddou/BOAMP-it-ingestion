@@ -36,7 +36,7 @@ with DAG(
     tags=["boamp", "kafka"],
 ) as dag:
 
-    # 1. Ingestion : les connecteurs publient dans boamp-raw
+    # 1. ingestion : les connecteurs publient dans boamp-raw
     @task
     def publier_api():
         import os
@@ -57,19 +57,19 @@ with DAG(
         from connectors.file_connector import FileConnector
         return FileConnector().run()
 
-    # 2. Validation : boamp-raw -> boamp-validated (valides) / boamp-raw-dlq (rejets)
+    # 2. validation : boamp-raw -> boamp-validated (valides) / boamp-raw-dlq (rejets)
     @task
     def valider():
         from consumers import validation_consumer
         return validation_consumer.run()
 
-    # 3. Consommation : boamp-validated -> data/output/annonces.jsonl (dédoublonné)
+    # 3. consommation : boamp-validated -> data/output/annonces.jsonl (dédoublonné)
     @task
     def consommer():
         from consumers import boamp_consumer
         return boamp_consumer.run()
 
-    # 4. Contrôle : cohérence des volumes, doublons, puis seuils d'alerte
+    # 4. controlz : cohérence des volumes, doublons, puis seuils d'alerte
     @task
     def controler_volumes(nb_api, nb_fichiers, validation, bilan):
         import json
@@ -79,7 +79,7 @@ with DAG(
 
         logger = logging.getLogger("pipeline.controle")
 
-        # Erreurs bloquantes : la tâche échoue (retries, puis alerte si l'échec persiste)
+        # Erreurs bloquantes : la tache échoue (retries, puis alerte si l'échec persiste)
         publies = nb_api + nb_fichiers
         if validation["lus"] < publies:
             raise ValueError(f"{publies} messages publiés mais seulement {validation['lus']} validés")

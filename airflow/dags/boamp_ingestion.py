@@ -96,17 +96,17 @@ with DAG(
         if len(ids) != len(set(ids)):
             raise ValueError(f"{len(ids) - len(set(ids))} doublons dans {OUTPUT.name}")
 
-        # Métriques du run
+        # métriques du run
         log_json(logger, "controle_run", publies=publies, valides=validation["valides"],
                  rejetes=validation["rejetes"], ecrits=bilan["ecrits"],
                  doublons_ignores=validation["doublons"] + bilan["doublons"],
                  total_sortie=len(ids), derniere_parution=derniere_parution)
 
-        # Seuils : alerte sans faire échouer le run (les données sont correctement traitées)
+        # seuils : alerte sans faire échouer le run (les données sont correctement traitées)
         for motif in verifier_seuils(nb_api, validation, derniere_parution):
             alerter(logger, motif)
 
-    # Dépendances
+    # dépendances
     api = publier_api()
     fichiers = publier_fichiers()
     validation = valider()

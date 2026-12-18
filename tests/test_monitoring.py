@@ -34,3 +34,7 @@ def test_alerte_ecrite_dans_le_journal(tmp_path, monkeypatch):
     alerte = json.loads((tmp_path / "alertes.jsonl").read_text(encoding="utf-8"))
     assert alerte["event"] == "alerte"
     assert alerte["task_id"] == "controler_volumes"
+
+def test_sortie_vide_alerte_volume():
+    alertes = verifier_seuils(0, {"valides": 0, "rejetes": 0}, "", date(2026, 11, 27))
+    assert alertes == ["volume : aucune annonce reçue de l'API BOAMP"]

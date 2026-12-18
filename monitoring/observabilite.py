@@ -46,7 +46,7 @@ def verifier_seuils(nb_api, validation, derniere_parution, aujourd_hui=None):
     if controles and 100 * validation["rejetes"] / controles > SEUIL_REJETS:
         depassements.append(f"qualité : plus de {SEUIL_REJETS} % de messages rejetés")
 
-    fraicheur = (aujourd_hui - date.fromisoformat(derniere_parution)).days
+    fraicheur = (aujourd_hui - date.fromisoformat(derniere_parution)).days if derniere_parution else 0
     if fraicheur > SEUIL_FRAICHEUR:
         depassements.append(f"fraîcheur : dernière annonce publiée il y a {fraicheur} jours")
 

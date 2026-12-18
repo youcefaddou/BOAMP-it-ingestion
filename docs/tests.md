@@ -43,7 +43,7 @@ DAG `boamp_ingestion` : `[publier_api, publier_fichiers] >> valider >> consommer
 Mécanismes en jeu : `acks=all`, exception si une livraison échoue (`connectors/base.py`), état incrémental non
 sauvé, retries avec backoff exponentiel (`airflow/dags/boamp_ingestion.py`), dédoublonnage par `event_id`.
 
-![Reprise après redémarrage de Kafka](../../../captures/kafka_restart.png)
+![Reprise après redémarrage de Kafka](img/kafka_restart.png)
 
 ### 2. Plantage en plein traitement d'un gros lot (étape 5)
 
@@ -58,7 +58,7 @@ Pendant le rejeu de 87 062 messages, deux erreurs de code ont fait échouer la t
 1 066 messages publiés deux fois dans `boamp-validated` (entre le dernier commit et le plantage) ont été écartés
 par le consumer de stockage. Résultat : 85 109 annonces, aucune perdue, aucun doublon (at-least-once + idempotence).
 
-![Retries de la tâche valider](../../../captures/airflow_valider.png)
+![Retries de la tâche valider](img/airflow_valider.png)
 
 ### 3. Deux runs simultanés (étape 4)
 
@@ -103,7 +103,7 @@ grep -c '"2A"' data/output/annonces.jsonl
 | Absence en sortie | `grep -c "boamp-26-114763" data/output/annonces.jsonl` → 0 |
 | Traçabilité | `correlation_id` retrouvé dans les logs `message_rejete` (avec `run_id`, partition, offset) et dans Kafka UI |
 
-![Message rejeté dans la DLQ](../../../captures/dlq_message.png)
+![Message rejeté dans la DLQ](img/dlq_message.png)
 
 ## Couverture de la consigne
 

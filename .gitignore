@@ -14,3 +14,12 @@ Demo_BOAMP_scenario.md
 Cours_Collecte_ingestion_donnees.md
 links_lessons_tp.txt
 *.pptx
+*.docx
+*.png
+!docs/img/*.png
+captures/
+.claude/
+CLAUDE.md
+.remember/
+.vscode/
+.idea/

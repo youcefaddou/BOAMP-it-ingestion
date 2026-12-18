@@ -108,7 +108,7 @@ Chaque rejet est publié avec ses métadonnées, pour pouvoir l'analyser, corrig
 | `validator_version` | `1.0` (version du contrat) |
 | `correlation_id` | `boamp-24-143435` (= `event_id` = clé Kafka) |
 
-![Message rejeté dans boamp-raw-dlq (Kafka UI)](../../../captures/dlq_message.png)
+![Message rejeté dans boamp-raw-dlq (Kafka UI)](img/dlq_message.png)
 
 ## Intégration dans le DAG
 
@@ -152,7 +152,7 @@ Deux erreurs de saisie dans le code ont fait échouer la tâche `valider` pendan
 | 3-4 | Validation de ~74 000 messages (commits tous les 1000), puis `NameError` au premier message invalide |
 | 5 (corrigé) | Reprise au dernier offset committé : **13 062** messages lus seulement, 11 109 valides, 21 rejetés |
 
-![Retries de la tâche valider](../../../captures/airflow_valider.png)
+![Retries de la tâche valider](img/airflow_valider.png)
 
 Les messages republiés entre le dernier commit et le plantage ont produit **1 066 doublons** dans
 `boamp-validated`, tous écartés par `consommer` (86 175 lus, 85 109 écrits). Résultat : **aucune annonce

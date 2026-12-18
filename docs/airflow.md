@@ -80,16 +80,16 @@ Correction : `max_active_runs=1`, puis *Clear* du run en échec. Le rejeu n'a cr
 1. Tentative 1 de `publier_api` (09:33:44 → 09:38:59) : 339 × `Local: Message timed out` au bout de 5 min,
    puis `RuntimeError: 339 erreurs de livraison : état non sauvé` → `UP_FOR_RETRY`.
 
-   ![publier_api en up_for_retry pendant l'arrêt de Kafka](../../../captures/kafka_stopped_2.png)
+   ![publier_api en up_for_retry pendant l'arrêt de Kafka](img/kafka_stopped_2.png)
 
 2. `docker compose start kafka`. Tentative 2 : `api-boamp : 339 messages publiés`, puis
    `consommer` lit 339 messages, en écrit 0 (339 doublons). Les 3 runs sont en succès.
 
-   ![Reprise après redémarrage de Kafka : tous les runs en succès](../../../captures/kafka_restart.png)
+   ![Reprise après redémarrage de Kafka : tous les runs en succès](img/kafka_restart.png)
 
 Pendant l'arrêt, Kafka UI ne répond plus et le run est en cours (`publier_api` en *running*) :
 
-![Kafka arrêté, run en cours](../../../captures/kafka_stopped_1.png)
+![Kafka arrêté, run en cours](img/kafka_stopped_1.png)
 
 ### Bilan
 
